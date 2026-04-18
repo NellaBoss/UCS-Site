@@ -1,0 +1,385 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+:root {
+  --primary: #6d28d9;     /* violet */
+  --secondary: #ed4ab4;   /* rose */
+  --accent: #fbbf24;      /* doré doux */
+  --bg: #f8f7ff;
+  --text: #1e1b2e;
+  --white: #ffffff;
+  --green: #51e487;
+}
+
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+/* ================= HEADER ================= */
+header {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: white;
+  text-align: center;
+  padding: 40px 20px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+  position: relative;
+  overflow: hidden;
+}
+
+/* effet glow animé */
+header::before {
+  content: "";
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  background: rgba(255,255,255,0.1);
+  top: -50px;
+  left: -50px;
+  border-radius: 50%;
+  animation: floatGlow 6s infinite ease-in-out;
+}
+
+@keyframes floatGlow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(30px); }
+}
+
+.logo img {
+  width: 85px;
+  background: white;
+  padding: 10px;
+  border-radius: 50%;
+  margin-bottom: 10px;
+}
+
+header h1 {
+  font-size: 1.5rem;
+  letter-spacing: 1px;
+}
+
+/* ================= NAV ================= */
+nav ul {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  list-style: none;
+  margin-top: 15px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  position: relative;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  color: var(--accent);
+  transform: translateY(-2px);
+}
+
+/* ================= SECTIONS ================= */
+section {
+  background: var(--white);
+  padding: 50px;
+  margin: 30px auto;
+  border-radius: 20px;
+  max-width: 1100px;
+  box-shadow: 0 10px 40px rgba(199, 88, 88, 0.06);
+  border-left: 5px solid var(--primary);
+  animation: fadeUp 0.8s ease forwards;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* TITRES */
+h2 {
+  text-align: center;
+  font-size: 1.8rem;
+  margin-bottom: 25px;
+  background: linear-gradient(to right, var(--primary), var(--secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* petit effet phrase dynamique */
+p {
+  transition: 0.3s;
+}
+
+p:hover {
+  color: var(--primary);
+}
+
+/* ================= HOME ================= */
+.home-hero {
+  display: flex;
+  align-items: center;
+  gap: 35px;
+  flex-wrap: wrap;
+}
+
+.home-content {
+  flex: 1;
+}
+
+.home-content p {
+  font-size: 1.1rem;
+  margin-bottom: 10px;
+}
+
+.home-list li {
+  margin-bottom: 6px;
+}
+
+/* animation texte important */
+.home-content h2 {
+  animation: pulseText 3s infinite;
+}
+
+@keyframes pulseText {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+}
+
+/* ================= ABOUT ================= */
+.about-container {
+  display: flex;
+  gap: 25px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.about-image,
+.about-text {
+  flex: 1;
+}
+
+/* ================= IMAGES ================= */
+img {
+  width: 100%;
+  border-radius: 15px;
+}
+
+/* ================= BUTTONS ================= */
+.cta-group {
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.btn-email,
+.btn-whatsapp,
+button {
+  padding: 13px;
+  border-radius: 12px;
+  font-weight: bold;
+  text-align: center;
+  border: none;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-email {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: white;
+}
+
+.btn-whatsapp {
+  background: var(--green);
+  color: white;
+}
+
+.btn-email:hover,
+.btn-whatsapp:hover,
+button:hover {
+  transform: translateY(-4px);
+  filter: brightness(1.1);
+}
+
+/* ================= FORM ================= */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+input,
+textarea {
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  outline: none;
+  transition: 0.3s;
+}
+
+input:focus,
+textarea:focus {
+  border-color: var(--secondary);
+  box-shadow: 0 0 10px rgba(236,72,153,0.3);
+}
+
+/* ================= WHY ================= */
+.service-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+}
+
+.service-item {
+  background: linear-gradient(135deg, #fff, #f5f3ff);
+  padding: 15px;
+  border-radius: 12px;
+  border-left: 4px solid var(--secondary);
+  transition: 0.3s;
+}
+
+.service-item:hover {
+  transform: translateY(-6px);
+  border-left-color: var(--accent);
+}
+
+/* ================= FOOTER ================= */
+footer {
+  text-align: center;
+  padding: 25px;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: white;
+}
+
+/* ================= WHATSAPP ================= */
+.whatsapp-float {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 60px;
+  height: 60px;
+  background: var(--green);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 26px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+  transition: 0.3s;
+}
+
+.whatsapp-float:hover {
+  transform: scale(1.15) rotate(5deg);
+}
+
+/* ================= ACCORDION ================= */
+.accordion {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+}
+
+.accordion-item {
+  background: white;
+  border-radius: 14px;
+  overflow: hidden;
+  border-left: 4px solid var(--primary);
+  box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+  transition: 0.3s;
+}
+
+.accordion-item:hover {
+  transform: translateY(-4px);
+}
+
+.accordion-item input {
+  display: none;
+}
+
+.accordion-item label {
+  display: block;
+  padding: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  position: relative;
+}
+
+.accordion-item label::after {
+  content: "▸";
+  position: absolute;
+  right: 15px;
+  color: var(--secondary);
+  transition: 0.3s;
+}
+
+.accordion-content {
+  max-height: 0;
+  overflow: hidden;
+  padding: 0 14px;
+  opacity: 0;
+  font-size: 0.9rem;
+  color: #555;
+  transition: 0.4s ease;
+}
+
+.accordion-item input:checked ~ .accordion-content {
+  max-height: 200px;
+  padding-bottom: 12px;
+  opacity: 1;
+}
+
+.accordion-item input:checked + label::after {
+  transform: rotate(90deg);
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 768px) {
+
+  .home-hero {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .about-container {
+    flex-direction: column;
+  }
+
+  nav ul {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  section {
+    padding: 25px;
+  }
+  map-container {
+    margin-bottom: 25px;
+    border-radius: 15px;
+    overflow: hidden; /* Important pour arrondir les bords de la carte */
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.map-container iframe {
+    display: block;
+}
+}
